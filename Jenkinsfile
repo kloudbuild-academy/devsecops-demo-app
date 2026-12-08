@@ -36,14 +36,14 @@ pipeline {
         stage('Deploy Container') {
             steps {
                 sh 'docker rm -f ${CONTAINER_NAME} || true'
-                sh 'docker run -d --name ${CONTAINER_NAME} -p 5001:5000 ${IMAGE_NAME}:${BUILD_NUMBER}'
+                sh 'docker run -d --name ${CONTAINER_NAME} -p 5000:5000 ${IMAGE_NAME}:${BUILD_NUMBER}'
             }
         }
 
         stage('Verify Deployment') {
             steps {
                 sh 'sleep 5'
-                sh 'curl -f http://localhost:5001/health'
+                sh 'curl -f http://localhost:5000/health'
             }
         }
     }
